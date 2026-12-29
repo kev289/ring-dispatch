@@ -15,7 +15,7 @@ Herramientas: Claude en el chat y Claude Code.
 - Redactó documentación, generó código inicial y ayudó a diagnosticar problemas de configuración.
 - Revisó reportes.
 - Identificó el riesgo de deadlock por el orden de bloqueo.
-- En el Reto 1, investigó fuentes y redactó el primer borrador a partir del enunciado y de mis respuestas, con propuestas, métricas, costos y un diagrama. Después propuse el autoagendamiento y las notas automáticas; Claude verificó fuentes, planteó ajustes y redactó esa sección.
+- Investigó fuentes y redactó la sección de propuestas para producción (telefonía, métricas, costos y un diagrama) a partir de mis respuestas. Después propuse el autoagendamiento y las notas automáticas; Claude verificó fuentes, planteó ajustes y redactó esa sección.
 
 ## Claude Code
 - Generó la mayor parte del código y de las pruebas, incluidos el reclamo y el manejo de concurrencia.

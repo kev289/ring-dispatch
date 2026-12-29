@@ -1,6 +1,6 @@
-# Ecomfy Call Router
+# Ring Dispatch
 
-MVP del Reto 2: simulador de distribución de llamadas en tiempo real. Cada llamada suena a la vez a todos los agentes elegibles, y la gana el primero que la reclama.
+Simulador de distribución de llamadas en tiempo real. Cada llamada suena a la vez a todos los agentes elegibles, y la gana el primero que la reclama.
 
 ## Estado
 **Implementado**
@@ -9,7 +9,7 @@ MVP del Reto 2: simulador de distribución de llamadas en tiempo real. Cada llam
 - Distribución en tiempo real por WebSocket, aceptar o rechazar, reclamo único en el backend y cancelación del resto de las ofertas.
 - Ciclo de vida completo: cola con prioridad, timbre, wrap-up, fallos técnicos y abandono.
 - Desconexiones: se conserva la oferta, se avisa al reconectar y se recupera tras un reinicio.
-- Panel de agente y monitor con los indicadores del PDF, más métricas para detectar fallos.
+- Panel de agente y monitor con los indicadores principales, más métricas para detectar fallos.
 - Pruebas automatizadas y prueba de carga de 500 llamadas.
 
 **Propuestas (no implementadas):** ver [Qué se decidió no hacer](docs/arquitectura.md#qué-se-decidió-no-hacer), [Mejoras para producción](docs/arquitectura.md#mejoras-para-producción) e [Integración con Twilio o Telnyx](docs/arquitectura.md#integración-con-twilio-o-telnyx).
@@ -18,8 +18,8 @@ MVP del Reto 2: simulador de distribución de llamadas en tiempo real. Cada llam
 Node 24, Bun (probado con 1.4.5) y Docker con Compose. Bun instala dependencias y lanza los scripts; la aplicación corre sobre Node.
 
 ## Instalación y ejecución desde un clon limpio
-    git clone <url-del-repositorio> ecomfy-call-router
-    cd ecomfy-call-router
+    git clone <url-del-repositorio> ring-dispatch
+    cd ring-dispatch
     bun install              # también genera el cliente de Prisma
     cp .env.example .env
     bun dev                  # levanta PostgreSQL, aplica migraciones y arranca la app
@@ -37,9 +37,9 @@ Node 24, Bun (probado con 1.4.5) y Docker con Compose. Bun instala dependencias 
 ## Comandos
 | Comando | Qué hace |
 |---|---|
-| `bun run test` | Pruebas (Vitest) en una base `ecomfy_test` separada. No uses `bun test`. |
+| `bun run test` | Pruebas (Vitest) en una base `ring_dispatch_test` separada. No uses `bun test`. |
 | `bun run typecheck` | Verificación de tipos |
-| `bun run load` | Prueba de carga: 500 llamadas y 50 agentes sobre un build de producción, en la base `ecomfy_load`. Guarda el resultado en `load-results/`. |
+| `bun run load` | Prueba de carga: 500 llamadas y 50 agentes sobre un build de producción, en la base `ring_dispatch_load`. Guarda el resultado en `load-results/`. |
 | `bun run build` / `bun start` | Build y arranque en modo producción |
 
 ## Variables de entorno
@@ -54,10 +54,10 @@ Todas están en [.env.example](.env.example). Las comentadas son opcionales y mu
 | `CALLS`, `AGENTS`, `REACTION_MS`, `READY_MS`, `LOAD_PORT`, `LABEL` | Parámetros de `bun run load`. Allí `SIM_CONNECT_MS` vale 500 y `SIM_CALL_MS` 2000 por defecto. |
 
 ## Supuestos
-- Los tiempos (timbre de 20 s, búsqueda de 45 s, wrap-up de 10 s y extensión de 20 s) son configurables y no están validados con datos de Ecomfy.
+- Los tiempos (timbre de 20 s, búsqueda de 45 s, wrap-up de 10 s y extensión de 20 s) son configurables y no están validados con datos reales de operación.
 - Un agente es elegible si comparte la campaña **y** el producto de la llamada, está en línea y está libre.
 - Un agente atiende una sola llamada a la vez. Puede tener varias ofertas sonando, pero al ganar una se cancelan las demás.
-- La llamada suena a todos los agentes elegibles, sin límite (paso 5 del flujo del PDF).
+- La llamada suena a todos los agentes elegibles, sin límite (paso 5 del flujo).
 - El proveedor identifica cada llamada (`providerCallId`) y cada evento (`eventId`) de forma única.
 - Los indicadores acumulados cubren toda la base. Los umbrales de las alertas también son supuestos ([métricas](docs/decisiones.md#métricas-para-detectar-fallos)).
 - Una sola instancia del servidor.

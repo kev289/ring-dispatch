@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Home() {
   return (
     <main>
-      <h1>Ecomfy Call Router</h1>
+      <h1>Ring Dispatch</h1>
       <ul>
         <li>
           <Link href="/agent">Dashboard de agente</Link>
