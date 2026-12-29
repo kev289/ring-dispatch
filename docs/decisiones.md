@@ -138,7 +138,7 @@ La conexión del agente (`isOnline`) se guarda aparte. Estado visible: sin conex
 **Razón:** Para medir cuánto se demora realmente la conexión y que el agente vea que está en proceso, separando la demora del webhook para saber dónde está el problema
 
 ## Indicadores del monitor
-El enunciado no define si son actuales o acumulados; esta es la interpretación adoptada.
+El alcance inicial no define si son actuales o acumulados; esta es la interpretación adoptada.
 
 | Indicador | Tipo | Qué cuenta |
 |---|---|---|

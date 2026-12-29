@@ -2,15 +2,15 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: ecomfy
-      POSTGRES_PASSWORD: ecomfy      # solo desarrollo local
-      POSTGRES_DB: ecomfy
+      POSTGRES_USER: ring_dispatch
+      POSTGRES_PASSWORD: ring_dispatch      # solo desarrollo local
+      POSTGRES_DB: ring_dispatch
     ports:
       - "127.0.0.1:5434:5432"        # tu equipo : contenedor
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:                     # lo usa --wait
-      test: ["CMD-SHELL", "pg_isready -U ecomfy -d ecomfy"]
+      test: ["CMD-SHELL", "pg_isready -U ring_dispatch -d ring_dispatch"]
       interval: 2s
       timeout: 3s
       retries: 20

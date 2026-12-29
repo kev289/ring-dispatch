@@ -100,11 +100,11 @@ Cada llamada guarda su proveedor y se identifica con `(provider, providerCallId)
 ## Fuera del alcance
 
 - **Redis o un broker:** con una instancia, no agregué otra pieza.
-- **Límite de ofertas:** el enunciado pide timbrar a todos los agentes elegibles. En las pruebas de 500 llamadas del paso 2 se crearon entre 22.570 y 25.767 ofertas, con 882 a 1.064 respuestas `already_taken`. Propongo evaluar un límite con más datos.
+- **Límite de ofertas:** el flujo base pide timbrar a todos los agentes elegibles. En las pruebas de 500 llamadas del paso 2 se crearon entre 22.570 y 25.767 ofertas, con 882 a 1.064 respuestas `already_taken`. Propongo evaluar un límite con más datos.
 - **Pausas con tipo, duración y registro:** prioricé el flujo principal. Solo está la pausa manual.
 - **Autenticación:** no está en este MVP. Ver [limitaciones](limitaciones.md).
 - **Varias instancias:** faltan los cambios descritos en escalabilidad.
-- **Telefonía real:** el enunciado no la exige.
+- **Telefonía real:** el alcance del proyecto no la exige.
 - **Tiempo de gracia antes de volver a la cola:** está en las [propuestas futuras](decisiones.md#propuestas-futuras-no-implementadas).
 
 ## Mejoras para producción

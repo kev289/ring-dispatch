@@ -22,7 +22,7 @@ const port = setting("LOAD_PORT", 3100);
 const base = `http://localhost:${port}`;
 
 const database = new URL(process.env.DATABASE_URL!);
-database.pathname = "/ecomfy_load";
+database.pathname = "/ring_dispatch_load";
 process.env.DATABASE_URL = database.toString();
 execSync("prisma migrate deploy", { stdio: "ignore" });
 
@@ -65,7 +65,7 @@ try {
   const sampler = setInterval(async () => {
     const [row] = await prisma.$queryRaw<{ total: number }[]>`
       SELECT COUNT(*)::int AS total FROM pg_stat_activity
-      WHERE datname = 'ecomfy_load' AND pid <> pg_backend_pid()`;
+      WHERE datname = 'ring_dispatch_load' AND pid <> pg_backend_pid()`;
     peakConnections = Math.max(peakConnections, row!.total);
   }, 500);
 
